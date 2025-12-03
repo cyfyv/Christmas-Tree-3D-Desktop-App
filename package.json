@@ -1,0 +1,79 @@
+{
+  "name": "christmas-tree",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+  "dev": "vite",
+  "build": "tsc -b && vite build",
+  "build:win": "npm run build && electron-builder --win",
+  "build:mac": "npm run build && electron-builder --mac",
+  "build:all": "npm run build && electron-builder --win --mac",
+  "preview": "vite preview"
+},
+  "build": {
+  "appId": "com.christmas.tree",
+  "productName": "Christmas Tree 3D",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*",
+    "!dist/photos/**",
+    "!dist/models/**"
+  ],
+  "extraResources": [
+    {
+      "from": "dist/photos",
+      "to": "photos"
+    },
+    {
+      "from": "dist/models",
+      "to": "models"
+    }
+  ],
+  "asar": true,
+  "win": {
+    "target": [
+      "nsis"
+    ]
+  },
+  "mac": {
+    "target": [
+      "dmg"
+    ]
+  }
+},
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
+    "@react-three/drei": "^9.117.0",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "maath": "^0.10.8",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^0.169.0",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "^39.2.4",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.14.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.11.0",
+    "typescript": "~5.6.2",
+    "typescript-eslint": "^8.11.0",
+    "vite": "^5.4.11",
+    "vite-plugin-electron": "^0.29.0"
+
+  }
+}
